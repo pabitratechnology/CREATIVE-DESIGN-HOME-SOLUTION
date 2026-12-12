@@ -1,0 +1,1551 @@
+/* ==========================================================================
+   HOME PAGE — Flagship Architectural Studio Design
+   ========================================================================== */
+
+/* 1. Hero Section & Interactive Showcase */
+.home-page .hp-hero {
+  min-height: calc(100vh - 140px);
+  padding: 58px 0 112px;
+  background: var(--d0);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hp-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hp-hero-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(0.75) contrast(1.08);
+  transition: opacity 0.6s ease;
+}
+
+.hp-hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 76% 32%, rgba(224,169,59, 0.2), transparent 46%),
+    linear-gradient(100deg, rgba(11,18,32, 0.96) 24%, rgba(18, 20, 26, 0.84) 64%, rgba(11,18,32, 0.72) 100%);
+}
+
+.hp-hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(224,169,59, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224,169,59, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 65% 45%, #000 0%, transparent 78%);
+}
+
+.hp-hero-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
+  max-width: 1320px;
+}
+
+.hp-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+  background: rgba(224,169,59, 0.12);
+  border: 1px solid rgba(224,169,59, 0.42);
+  color: var(--gold-lt);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.hp-hero-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-lt);
+  box-shadow: 0 0 10px rgba(243,213,139, 0.9);
+}
+
+.hp-hero-copy h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  line-height: 1.07;
+  margin-bottom: 20px;
+  letter-spacing: -0.015em;
+}
+
+.hp-hero-lead {
+  max-width: 560px;
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: #cfd4dd;
+  margin-bottom: 28px;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-hero-actions .btn {
+  margin: 0;
+}
+
+.hp-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(224,169,59, 0.22);
+  font-size: 0.82rem;
+  color: #cfd4dd;
+}
+
+.hp-hero-trust b {
+  color: var(--gold-lt);
+  margin-right: 6px;
+}
+
+/* Hero Right Showcase Frame */
+.hp-hero-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hp-showcase-frame {
+  position: relative;
+  margin: 0;
+  height: clamp(360px, 54vh, 510px);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(224,169,59, 0.58);
+  background: var(--d3);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+
+.hp-showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: hpFadeZoom 0.65s ease both;
+}
+
+@keyframes hpFadeZoom {
+  from { opacity: 0.45; transform: scale(1.045); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hp-showcase-frame::after {
+  content: "";
+  position: absolute;
+  inset: 32% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(11,18,32, 0.92));
+  pointer-events: none;
+}
+
+.home-hero-poster-label {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 18px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(224,169,59, 0.65);
+  background: rgba(11,18,32, 0.72);
+  color: var(--gold-lt);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.hp-showcase-index {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  right: 18px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(11,18,32, 0.65);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(6px);
+}
+
+.hp-showcase-frame figcaption {
+  position: absolute;
+  z-index: 2;
+  inset: auto 22px 22px;
+  display: grid;
+  gap: 5px;
+}
+
+.hp-showcase-facing {
+  color: var(--gold-lt);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hp-showcase-frame figcaption strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.hp-showcase-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+}
+
+.hp-slide-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.hp-slide-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(11,18,32, 0.78);
+  border: 1px solid rgba(224,169,59, 0.25);
+  color: var(--mut);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  backdrop-filter: blur(8px);
+}
+
+.hp-slide-tab small {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+
+.hp-slide-tab:hover,
+.hp-slide-tab.is-active {
+  border-color: var(--gold-lt);
+  background: rgba(224,169,59, 0.16);
+  color: #fff;
+}
+
+/* Floating Architectural Pillar Bar */
+.hp-pillar-bar {
+  bottom: -58px;
+  width: min(1240px, calc(100% - 40px));
+  background: rgba(20, 22, 26, 0.96);
+  border: 1px solid rgba(224,169,59, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(12px);
+}
+
+.hp-pillar-bar div {
+  padding: 22px 22px;
+  display: grid;
+  gap: 3px;
+  transition: background 0.22s ease;
+}
+
+.hp-pillar-bar div:hover {
+  background: rgba(224,169,59, 0.06);
+}
+
+.hp-pillar-bar b {
+  font-size: 1.35rem;
+  color: var(--gold-lt);
+  margin-bottom: 2px;
+}
+
+.hp-pillar-bar strong {
+  color: #fff;
+  font-size: 0.94rem;
+}
+
+.hp-pillar-bar span {
+  color: var(--mut);
+  font-size: 0.78rem;
+}
+
+/* 2. Capabilities Marquee Ribbon */
+.hp-marquee {
+  background: var(--gold);
+  color: var(--d0);
+  padding: 13px 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  margin-top: 22px;
+}
+
+.hp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hpMarquee 32s linear infinite;
+}
+
+.hp-marquee:hover .hp-marquee-track {
+  animation-play-state: paused;
+}
+
+.hp-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 28px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hp-marquee-item i {
+  font-style: normal;
+  opacity: 0.65;
+}
+
+@keyframes hpMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 3. Editorial Studio Manifesto & Dual Collage */
+.hp-editorial-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.hp-editorial-lead {
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: #4b4f56;
+  max-width: 560px;
+}
+
+.hp-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 26px 0 30px;
+}
+
+.hp-stat-box {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(224,169,59, 0.36);
+  box-shadow: 0 8px 22px rgba(11,18,32, 0.05);
+}
+
+.hp-stat-box strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  color: var(--gold-dk);
+  line-height: 1.15;
+}
+
+.hp-stat-box span {
+  display: block;
+  font-size: 0.8rem;
+  color: #5a5e66;
+  margin-top: 4px;
+}
+
+.hp-editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hp-btn-dark-outline {
+  color: var(--gold-dk) !important;
+  border-color: rgba(138,100,32, 0.55) !important;
+}
+
+.hp-btn-dark-outline:hover {
+  background: rgba(224,169,59, 0.14) !important;
+  color: var(--d1) !important;
+}
+
+.hp-collage {
+  position: relative;
+  min-height: 490px;
+}
+
+.hp-collage-main,
+.hp-collage-sub {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(224,169,59, 0.45);
+  box-shadow: 0 22px 54px rgba(11,18,32, 0.16);
+}
+
+.hp-collage-main {
+  width: 84%;
+  height: 390px;
+  margin-left: auto;
+}
+
+.hp-collage-main img,
+.hp-collage-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hp-collage-sub {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 54%;
+  height: 215px;
+  border: 4px solid var(--al);
+}
+
+.hp-collage-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--d1);
+  border: 1px solid rgba(224,169,59, 0.48);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hp-collage-badge .eye {
+  margin-bottom: 4px;
+  font-size: 0.62rem;
+}
+
+.hp-collage-badge strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.08rem;
+}
+
+.hp-collage-badge small {
+  color: var(--mut);
+  font-size: 0.72rem;
+}
+
+/* 4. Services Bento Grid */
+.hp-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.hp-service-card {
+  border: var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hp-service-card--wide {
+  grid-column: span 2;
+}
+
+.hp-service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-lt);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+}
+
+.hp-service-media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.hp-service-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.hp-service-card:hover .hp-service-media img {
+  transform: scale(1.06);
+}
+
+.hp-service-num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11,18,32, 0.8);
+  border: 1px solid rgba(224,169,59, 0.5);
+  color: var(--gold-lt);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  backdrop-filter: blur(6px);
+}
+
+.hp-service-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.hp-service-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.hp-service-icon {
+  color: var(--gold);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.hp-service-body h3 {
+  margin: 0;
+  font-size: 1.24rem;
+}
+
+.hp-service-body .chk {
+  flex: 1;
+  margin-bottom: 12px;
+}
+
+/* 5. Portfolio Bento Grid */
+.hp-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 260px;
+  gap: 18px;
+}
+
+.hp-bento-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(224,169,59, 0.35);
+  background: var(--d2);
+  display: block;
+}
+
+.hp-bento-item--lead {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.hp-bento-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.hp-bento-item:hover img {
+  transform: scale(1.06);
+}
+
+.hp-bento-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, rgba(11,18,32, 0.05) 30%, rgba(11,18,32, 0.9) 100%);
+  color: #fff;
+}
+
+.hp-bento-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 6px;
+}
+
+.hp-bento-overlay h3 {
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.hp-bento-overlay p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #d3d7df;
+}
+
+.hp-bento-cta {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+
+/* 6. Connected 5-Stage Timeline Strip */
+.hp-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  position: relative;
+  margin-top: 12px;
+}
+
+.hp-timeline-card {
+  position: relative;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(224,169,59, 0.28);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.hp-timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-lt);
+}
+
+.hp-timeline-num {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(224,169,59, 0.16);
+  border: 1px solid var(--gold);
+  color: var(--gold-lt);
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.hp-timeline-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.hp-timeline-card p {
+  font-size: 0.84rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 7. Dual Interactive Tools */
+.home-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.hp-tool-elevated {
+  border: 1px solid rgba(224,169,59, 0.42);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 46px rgba(11,18,32, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hp-tool-elevated:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 56px rgba(11,18,32, 0.13);
+}
+
+.home-tool-media {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.home-tool-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-tool-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.home-tool-body h3 {
+  font-size: 1.45rem;
+  color: var(--slate);
+  margin-bottom: 2px;
+}
+
+.home-tool-body p {
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.hp-tool-chk {
+  flex: 1;
+  margin: 0 0 14px;
+}
+
+.hp-tool-chk li {
+  color: #464a52;
+}
+
+/* 8. Testimonials */
+.testimonial-card {
+  margin: 0;
+  padding: 28px;
+  border: var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hp-stars {
+  color: var(--gold-lt);
+  letter-spacing: 0.18em;
+  font-size: 0.9rem;
+}
+
+.testimonial-card p {
+  margin: 0;
+  color: #dce0e6;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  flex: 1;
+}
+
+.testimonial-card footer {
+  background: none;
+  border: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid rgba(224,169,59, 0.18);
+}
+
+.testimonial-card footer strong {
+  display: block;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.testimonial-card footer span {
+  font-size: 0.78rem;
+  color: var(--gold-lt);
+}
+
+/* 9. Editorial Journal Split */
+.hp-journal-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.hp-journal-lead {
+  border: 1px solid rgba(224,169,59, 0.36);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 36px rgba(11,18,32, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.hp-journal-lead:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.hp-journal-lead-media {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+}
+
+.hp-journal-lead-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hp-journal-lead-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.hp-journal-lead-body h3 {
+  font-size: 1.5rem;
+  color: var(--slate);
+  margin-bottom: 10px;
+}
+
+.hp-journal-lead-body p {
+  color: #555;
+  flex: 1;
+}
+
+.hp-journal-side {
+  display: grid;
+  gap: 18px;
+}
+
+.hp-journal-side-card {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid rgba(224,169,59, 0.34);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(11,18,32, 0.05);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.hp-journal-side-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.hp-journal-side-img {
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hp-journal-side-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hp-journal-side-body h3 {
+  font-size: 1.08rem;
+  color: var(--slate);
+  margin: 4px 0 6px;
+}
+
+.hp-journal-side-body p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #5a5e66;
+}
+
+/* 10. Final Full-Width Consultation CTA */
+.hp-final-cta {
+  position: relative;
+  padding: 96px 0;
+  overflow: hidden;
+  background: var(--d0);
+  border-top: var(--line);
+}
+
+.hp-final-cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hp-final-cta-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+}
+
+.hp-final-cta-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(11,18,32, 0.94) 15%, rgba(28, 22, 14, 0.82) 100%);
+}
+
+.hp-final-cta-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 760px;
+}
+
+.hp-final-cta-inner h2 {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  margin-bottom: 14px;
+}
+
+.hp-final-cta-inner p {
+  font-size: 1.02rem;
+  color: #cfd4dd;
+  margin-bottom: 28px;
+}
+
+.hp-final-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.home-section-cta {
+  margin-top: 38px;
+  text-align: center;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .hp-services-grid { grid-template-columns: repeat(2, 1fr); }
+  .hp-service-card--wide { grid-column: span 2; }
+  .hp-timeline { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .home-page .hp-hero {
+    min-height: auto;
+    padding: 36px 0 42px;
+  }
+  .home-page .herowrap {
+    margin-bottom: 0;
+  }
+  .hp-pillar-bar {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: calc(100% - 32px);
+    margin: 0 auto 24px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hp-pillar-bar div {
+    border-right: var(--line);
+    border-bottom: var(--line);
+    padding: 18px 16px;
+  }
+  .hp-pillar-bar div:nth-child(2n) {
+    border-right: 0;
+  }
+  .hp-pillar-bar div:nth-child(n+3) {
+    border-bottom: 0;
+  }
+  .hp-marquee {
+    margin-top: 0;
+  }
+  .hp-hero-layout,
+  .hp-editorial-grid,
+  .hp-journal-grid,
+  .home-tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .hp-bento-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 230px;
+  }
+  .hp-bento-item--lead {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .hp-collage { min-height: auto; }
+  .hp-collage-main { width: 100%; height: 290px; margin-left: 0; }
+  .hp-collage-sub { position: static; width: 100%; height: 210px; margin-top: 14px; border: 1px solid rgba(224,169,59, 0.45); }
+  .hp-collage-badge { position: static; margin-top: 14px; }
+}
+
+@media (max-width: 760px) {
+  .hp-services-grid,
+  .hp-timeline,
+  .hp-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .hp-service-card--wide,
+  .hp-bento-item--lead {
+    grid-column: span 1;
+  }
+  .hp-stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .hp-journal-side-card {
+    grid-template-columns: 1fr;
+  }
+  .hp-journal-side-img {
+    height: 180px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page .hp-hero {
+    padding: 28px 0 32px;
+  }
+  .hp-hero-badge {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    padding: 6px 12px;
+    margin-bottom: 16px;
+  }
+  .hp-hero-copy h1 {
+    font-size: clamp(1.95rem, 8.2vw, 2.6rem);
+    margin-bottom: 14px;
+  }
+  .hp-hero-lead {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .home-hero-actions .btn {
+    padding: 11px 18px;
+    font-size: 0.7rem;
+  }
+  .hp-hero-trust {
+    gap: 10px 16px;
+    margin-top: 22px;
+    padding-top: 16px;
+    font-size: 0.76rem;
+  }
+  .hp-showcase-frame {
+    height: 290px;
+    border-radius: 16px;
+  }
+  .hp-showcase-frame figcaption {
+    inset: auto 16px 16px;
+  }
+  .hp-showcase-frame figcaption strong {
+    font-size: 1.45rem;
+  }
+  .hp-slide-switcher {
+    gap: 6px;
+  }
+  .hp-slide-tab {
+    padding: 9px 10px;
+    font-size: 0.72rem;
+    gap: 6px;
+    justify-content: center;
+  }
+  .hp-pillar-bar {
+    width: calc(100% - 24px);
+    margin: 0 auto 20px;
+    border-radius: 14px;
+  }
+  .hp-pillar-bar div {
+    padding: 14px 12px;
+  }
+  .hp-pillar-bar strong {
+    font-size: 0.86rem;
+  }
+  .hp-pillar-bar span {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+  .hp-marquee {
+    padding: 10px 0;
+  }
+  .hp-marquee-item {
+    font-size: 0.66rem;
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-marquee-track { animation: none; }
+  .hp-showcase-img { animation: none; }
+}
+
+/* ==========================================================================
+   FLAGSHIP POLISH — 7 Middle HomePage Sections (Editorial Architectural Grid)
+   ========================================================================== */
+
+/* Shared section header rhythm */
+.home-page .sec-head {
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 42px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(224, 169, 59, 0.22);
+}
+.home-page .sec-head h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  line-height: 1.12;
+  margin: 0;
+}
+.home-page .sec-head p {
+  max-width: 480px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* 1. Complete Capabilities — Slate Architectural Bento Cards */
+.hp-services .hp-services-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+}
+.hp-services .hp-service-card {
+  grid-column: span 2;
+  position: relative;
+  background: var(--slate);
+  border: 1px solid var(--slate-line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 42px rgba(11, 18, 32, 0.34);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.hp-services .hp-service-card--wide {
+  grid-column: span 4;
+}
+.hp-services .hp-service-card:nth-child(2) {
+  grid-column: span 2;
+}
+.hp-services .hp-service-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold-gradient);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 3;
+}
+.hp-services .hp-service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(224, 169, 59, 0.55);
+  box-shadow: 0 26px 56px rgba(11, 18, 32, 0.52);
+}
+.hp-services .hp-service-card:hover::before {
+  opacity: 1;
+}
+.hp-services .hp-service-media {
+  height: 215px;
+  background: var(--ink);
+}
+.hp-services .hp-service-card--wide .hp-service-media {
+  height: 245px;
+}
+.hp-services .hp-service-body {
+  padding: 24px 26px 26px;
+}
+.hp-services .hp-service-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(224, 169, 59, 0.12);
+  border: 1px solid rgba(224, 169, 59, 0.35);
+  display: grid;
+  place-items: center;
+  color: var(--champagne);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+.hp-services .hp-service-body h3 {
+  font-size: 1.28rem;
+  color: var(--text-dark-bg);
+  line-height: 1.25;
+}
+.hp-services .hp-service-body .chk li {
+  color: var(--muted-dark-bg);
+  font-size: 0.88rem;
+  padding: 5px 0 5px 22px;
+}
+.hp-services .feature-link {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--champagne);
+  justify-content: space-between;
+}
+
+/* 2. Featured Portfolio — Symmetrical Zero-Gap Magazine Grid */
+.hp-portfolio .pills {
+  margin: 0;
+  gap: 8px;
+}
+.hp-portfolio .pill {
+  padding: 9px 16px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border: 1px solid rgba(20, 26, 43, 0.2);
+  color: var(--text-light-bg);
+  background: var(--white);
+  transition: all 0.2s ease;
+}
+.hp-portfolio .pill.on,
+.hp-portfolio .pill:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--champagne);
+}
+.hp-portfolio .hp-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 310px;
+  gap: 20px;
+}
+.hp-portfolio .hp-bento-item {
+  grid-column: span 5;
+  border-radius: 20px;
+  border: 1px solid rgba(20, 26, 43, 0.12);
+  box-shadow: 0 18px 42px rgba(11, 18, 32, 0.12);
+}
+.hp-portfolio .hp-bento-item--lead,
+.hp-portfolio .hp-bento-item:nth-child(4) {
+  grid-column: span 7;
+  grid-row: span 1;
+}
+.hp-portfolio .hp-bento-overlay {
+  padding: 26px;
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.06) 28%, rgba(11, 18, 32, 0.92) 100%);
+}
+.hp-portfolio .hp-bento-tag {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.hp-portfolio .hp-bento-cta {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--white);
+  backdrop-filter: blur(8px);
+  margin-top: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.hp-portfolio .hp-bento-item:hover .hp-bento-cta {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+/* 3. How We Work — Connected Horizontal Timeline Rail */
+.hp-process-strip .hp-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+.hp-process-strip .hp-timeline::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: 44px;
+  right: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(243, 213, 139, 0.35), var(--gold));
+  z-index: 0;
+}
+.hp-process-strip .hp-timeline-card {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  border: 1px solid var(--slate-line);
+  border-radius: 18px;
+  padding: 24px 20px;
+  box-shadow: 0 14px 32px rgba(11, 18, 32, 0.3);
+}
+.hp-process-strip .hp-timeline-num {
+  background: var(--slate);
+  border: 1.5px solid var(--gold);
+  color: var(--champagne);
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 0 0 6px var(--slate);
+}
+.hp-process-strip .hp-timeline-card h3 {
+  color: var(--text-dark-bg);
+  font-size: 1.1rem;
+  margin: 14px 0 8px;
+}
+.hp-process-strip .hp-timeline-card p {
+  color: var(--muted-dark-bg);
+  font-size: 0.85rem;
+}
+
+/* 4. Interactive Planning Tools — Elevated White Cards on Ivory */
+.hp-tools .hp-tool-elevated {
+  background: var(--white);
+  border: 1px solid rgba(20, 26, 43, 0.1);
+  border-radius: 22px;
+  box-shadow: 0 18px 46px rgba(11, 18, 32, 0.08);
+}
+.hp-tools .home-tool-media {
+  height: 255px;
+}
+.hp-tools .home-tool-body {
+  padding: 28px 30px 30px;
+}
+.hp-tools .home-tool-body .eye {
+  color: var(--bronze);
+  margin-bottom: 4px;
+}
+.hp-tools .home-tool-body h3 {
+  color: var(--text-light-bg);
+  font-size: 1.48rem;
+}
+.hp-tools .home-tool-body p {
+  color: var(--muted-light-bg);
+}
+.hp-tools .hp-tool-chk {
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 26, 43, 0.08);
+}
+.hp-tools .hp-tool-chk li {
+  color: var(--text-light-bg);
+  font-size: 0.88rem;
+}
+.hp-tools .hp-tool-chk li::before {
+  color: var(--bronze);
+}
+.hp-tools .home-tool-body .btn {
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  border-radius: 999px;
+}
+
+/* 5. Transparent Build Packages — White + Midnight Ink Centerpiece */
+.hp-packages .pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+.hp-packages .pkg-card {
+  background: var(--white);
+  border: 1px solid rgba(20, 26, 43, 0.1);
+  border-radius: 22px;
+  padding: 32px 28px;
+  box-shadow: 0 14px 36px rgba(11, 18, 32, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+.hp-packages .pkg-card h3 {
+  color: var(--text-light-bg);
+  font-size: 1.45rem;
+  margin: 4px 0 6px;
+}
+.hp-packages .pkg-card p {
+  color: var(--muted-light-bg);
+  font-size: 0.9rem;
+}
+.hp-packages .pkg-card .chk {
+  flex: 1;
+  margin: 8px 0 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 26, 43, 0.08);
+}
+.hp-packages .pkg-card .chk li {
+  color: var(--text-light-bg);
+  font-size: 0.88rem;
+  padding: 6px 0 6px 22px;
+}
+.hp-packages .pkg-card .chk li::before {
+  color: var(--bronze);
+}
+.hp-packages .pkg-card .btn {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  border-radius: 999px;
+}
+.hp-packages .pkg-card.featured {
+  background: var(--ink) !important;
+  border: 1.5px solid var(--gold) !important;
+  box-shadow: 0 26px 60px rgba(11, 18, 32, 0.28) !important;
+  transform: translateY(-6px);
+}
+.hp-packages .pkg-card.featured .pkg-tag {
+  background: var(--gold-gradient);
+  color: var(--ink);
+  border: 0;
+}
+.hp-packages .pkg-card.featured h3 {
+  color: var(--text-dark-bg);
+}
+.hp-packages .pkg-card.featured p,
+.hp-packages .pkg-card.featured .chk li {
+  color: var(--muted-dark-bg);
+}
+.hp-packages .pkg-card.featured .chk {
+  border-top-color: var(--slate-line);
+}
+.hp-packages .pkg-card.featured .chk li::before {
+  color: var(--champagne);
+}
+
+/* 6. Homeowner Stories — Refined Slate Quote Cards */
+.hp-testimonials .testimonial-card {
+  position: relative;
+  background: var(--slate);
+  border: 1px solid var(--slate-line);
+  border-radius: 20px;
+  padding: 30px 28px;
+  box-shadow: 0 18px 42px rgba(11, 18, 32, 0.36);
+}
+.hp-testimonials .testimonial-card::after {
+  content: "“";
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(243, 213, 139, 0.1);
+  pointer-events: none;
+}
+.hp-testimonials .hp-stars {
+  color: var(--gold);
+  font-size: 0.96rem;
+}
+.hp-testimonials .testimonial-card p {
+  color: var(--text-dark-bg);
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+.hp-testimonials .testimonial-card footer {
+  border-top-color: var(--slate-line);
+  padding-top: 14px;
+}
+
+/* 7. Homeowner Journal — Clean Editorial Split */
+.hp-insights .hp-journal-lead,
+.hp-insights .hp-journal-side-card {
+  background: var(--white);
+  border: 1px solid rgba(20, 26, 43, 0.1);
+  box-shadow: 0 14px 36px rgba(11, 18, 32, 0.07);
+}
+.hp-insights .hp-journal-lead-body h3,
+.hp-insights .hp-journal-side-body h3 {
+  color: var(--text-light-bg);
+}
+.hp-insights .hp-journal-lead-body p,
+.hp-insights .hp-journal-side-body p {
+  color: var(--muted-light-bg);
+}
+.hp-insights .hp-journal-side-card {
+  grid-template-columns: 156px 1fr;
+  padding: 18px;
+}
+.hp-insights .hp-journal-side-img {
+  height: 136px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .hp-services .hp-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hp-services .hp-service-card,
+  .hp-services .hp-service-card--wide,
+  .hp-services .hp-service-card:nth-child(2) {
+    grid-column: span 1;
+  }
+  .hp-services .hp-service-card--wide {
+    grid-column: span 2;
+  }
+  .hp-process-strip .hp-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hp-process-strip .hp-timeline::before {
+    display: none;
+  }
+  .hp-packages .pkg-grid {
+    grid-template-columns: 1fr;
+  }
+  .hp-packages .pkg-card.featured {
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .hp-portfolio .hp-bento-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 270px;
+  }
+  .hp-portfolio .hp-bento-item,
+  .hp-portfolio .hp-bento-item--lead,
+  .hp-portfolio .hp-bento-item:nth-child(4) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .hp-services .hp-services-grid,
+  .hp-process-strip .hp-timeline {
+    grid-template-columns: 1fr;
+  }
+  .hp-services .hp-service-card--wide {
+    grid-column: span 1;
+  }
+  .hp-insights .hp-journal-side-card {
+    grid-template-columns: 1fr;
+  }
+  .hp-insights .hp-journal-side-img {
+    height: 185px;
+  }
+}

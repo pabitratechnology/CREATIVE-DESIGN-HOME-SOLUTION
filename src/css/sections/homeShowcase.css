@@ -1,0 +1,770 @@
+/* ==========================================================================
+   HOME MIDDLE SECTIONS — Architectural Monograph Redesign
+   Clean, uncluttered, interactive layouts (no repetitive card grids).
+   ========================================================================== */
+
+.hm-sec {
+  padding: clamp(64px, 7vw, 100px) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hm-ink {
+  background: var(--ink);
+  color: var(--text-dark-bg);
+}
+
+.hm-slate {
+  background: var(--slate);
+  color: var(--text-dark-bg);
+  border-top: 1px solid var(--slate-line);
+  border-bottom: 1px solid var(--slate-line);
+}
+
+.hm-ivory {
+  background: var(--ivory);
+  color: var(--text-light-bg);
+}
+
+.hm-container {
+  max-width: 1280px;
+}
+
+/* Section Headers */
+.hm-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--slate-line);
+}
+
+.hm-head-light {
+  border-bottom-color: rgba(20, 26, 43, 0.14);
+}
+
+.hm-head h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.hm-head p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--muted-dark-bg);
+}
+
+.hm-head-light p {
+  color: var(--muted-light-bg);
+}
+
+.hm-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 10px;
+}
+
+.hm-eyebrow-bronze {
+  color: var(--bronze);
+}
+
+.hm-ivory h2,
+.hm-ivory h3 {
+  color: var(--text-light-bg);
+}
+
+.hm-ivory em {
+  color: var(--bronze);
+}
+
+/* Shared Checklist */
+.hm-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.hm-check-list li {
+  padding-left: 22px;
+  position: relative;
+  font-size: 0.92rem;
+  color: var(--muted-dark-bg);
+}
+
+.hm-check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--champagne);
+  font-weight: 700;
+}
+
+.hm-check-light li {
+  color: var(--text-light-bg);
+}
+
+.hm-check-light li::before {
+  color: var(--bronze);
+}
+
+/* 1. SERVICES — Interactive Split Directory */
+.hm-srv-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.hm-srv-list {
+  display: grid;
+  border-top: 1px solid var(--slate-line);
+}
+
+.hm-srv-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 28px;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--slate-line);
+  color: var(--muted-dark-bg);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, padding-left 0.22s ease;
+}
+
+.hm-srv-row:hover,
+.hm-srv-row.is-active {
+  background: var(--slate);
+  color: var(--text-dark-bg);
+  padding-left: 24px;
+}
+
+.hm-srv-row.is-active {
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.hm-srv-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.hm-srv-row-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hm-srv-row-icon {
+  color: var(--champagne);
+  text-align: right;
+  font-size: 1.15rem;
+}
+
+.hm-srv-all-link {
+  margin-top: 24px;
+}
+
+.hm-srv-preview {
+  background: var(--slate);
+  border: 1px solid var(--slate-line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(11, 18, 32, 0.45);
+}
+
+.hm-srv-photo {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+}
+
+.hm-srv-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hm-srv-pill {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(11, 18, 32, 0.8);
+  border: 1px solid rgba(224, 169, 59, 0.48);
+  color: var(--champagne);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
+}
+
+.hm-srv-detail {
+  padding: 28px;
+}
+
+.hm-srv-detail h3 {
+  font-size: 1.45rem;
+  color: var(--text-dark-bg);
+  margin: 0;
+}
+
+.hm-srv-detail .btn {
+  margin: 0;
+  border-radius: 999px;
+}
+
+/* 2. PORTFOLIO — Clean Filmstrip Track */
+.hm-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hm-filter-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 26, 43, 0.22);
+  background: var(--white);
+  color: var(--text-light-bg);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hm-filter-btn.is-active,
+.hm-filter-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--champagne);
+}
+
+.hm-filmstrip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.hm-plate {
+  display: grid;
+  gap: 14px;
+  transition: transform 0.25s ease;
+}
+
+.hm-plate:hover {
+  transform: translateY(-4px);
+}
+
+.hm-plate-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 18px 42px rgba(11, 18, 32, 0.14);
+}
+
+.hm-plate-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.hm-plate:hover .hm-plate-img img {
+  transform: scale(1.05);
+}
+
+.hm-plate-cat {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: var(--white);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hm-plate-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid rgba(20, 26, 43, 0.14);
+}
+
+.hm-plate-meta h3 {
+  font-size: 1.32rem;
+  margin: 0 0 3px;
+}
+
+.hm-plate-meta p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted-light-bg);
+}
+
+.hm-plate-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 26, 43, 0.25);
+  display: grid;
+  place-items: center;
+  color: var(--text-light-bg);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hm-plate:hover .hm-plate-arrow {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--champagne);
+}
+
+.hm-center-action {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.hm-center-action .btn {
+  margin: 0;
+  border-radius: 999px;
+}
+
+/* 3. HOW WE WORK — Interactive Vertical Stepper */
+.hm-step-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.hm-step-display {
+  padding: 36px;
+  border-radius: 24px;
+  background: var(--ink);
+  border: 1px solid var(--slate-line);
+  min-height: 280px;
+  display: grid;
+  align-content: center;
+}
+
+.hm-step-watermark {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.6rem, 7vw, 5.8rem);
+  line-height: 0.95;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.hm-step-display h3 {
+  font-size: 1.75rem;
+  color: var(--text-dark-bg);
+  margin-bottom: 10px;
+}
+
+.hm-step-display p {
+  font-size: 1rem;
+  color: var(--muted-dark-bg);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.hm-step-rail {
+  display: grid;
+  gap: 6px;
+}
+
+.hm-step-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-dark-bg);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hm-step-item:hover,
+.hm-step-item.is-active {
+  background: var(--ink);
+  border-color: var(--slate-line);
+  color: var(--text-dark-bg);
+}
+
+.hm-step-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--slate-line);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--champagne);
+  flex-shrink: 0;
+}
+
+.hm-step-item.is-active .hm-step-dot {
+  background: var(--gold-gradient);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.hm-step-item strong {
+  display: block;
+  font-size: 1rem;
+  color: inherit;
+}
+
+.hm-step-item small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted-dark-bg);
+}
+
+/* 4. PLANNING TOOLS — Alternating Full-Width Editorial Bands */
+.hm-tool-band {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: center;
+  margin-bottom: 56px;
+}
+
+.hm-tool-band:last-child {
+  margin-bottom: 0;
+}
+
+.hm-tool-band--reverse .hm-tool-media {
+  order: 2;
+}
+
+.hm-tool-media {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 22px 54px rgba(11, 18, 32, 0.14);
+}
+
+.hm-tool-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hm-tool-copy h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  margin-bottom: 12px;
+}
+
+.hm-tool-copy p {
+  color: var(--muted-light-bg);
+  line-height: 1.7;
+}
+
+.hm-tool-copy .btn {
+  margin: 0;
+  border-radius: 999px;
+}
+
+/* 5. BUILD PACKAGES — Tabbed Architectural Spec Panel */
+.hm-pkg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hm-pkg-tab {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--slate);
+  border: 1px solid var(--slate-line);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.22s ease;
+}
+
+.hm-pkg-tab small {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 4px;
+}
+
+.hm-pkg-tab strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--text-dark-bg);
+}
+
+.hm-pkg-tab.is-active {
+  background: var(--gold-gradient);
+  border-color: transparent;
+}
+
+.hm-pkg-tab.is-active small,
+.hm-pkg-tab.is-active strong {
+  color: var(--ink);
+}
+
+.hm-pkg-panel {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 46px);
+  border-radius: 24px;
+  background: var(--slate);
+  border: 1px solid var(--slate-line);
+  align-items: center;
+}
+
+.hm-pkg-left .hm-plate-cat {
+  position: static;
+  margin-bottom: 14px;
+}
+
+.hm-pkg-left h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: var(--text-dark-bg);
+  margin-bottom: 10px;
+}
+
+.hm-pkg-left p {
+  color: var(--muted-dark-bg);
+  margin-bottom: 22px;
+}
+
+.hm-pkg-left .btn {
+  margin: 0;
+  border-radius: 999px;
+}
+
+.hm-pkg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.hm-pkg-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--ink);
+  border: 1px solid var(--slate-line);
+  font-size: 0.94rem;
+  color: var(--text-dark-bg);
+}
+
+.hm-pkg-list li span:first-child {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+/* 6. HOMEOWNER STORIES — Single Featured Quote Stage */
+.hm-quote-stage {
+  text-align: center;
+  max-width: 960px;
+}
+
+.hm-quote-stage h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  margin-bottom: 14px;
+}
+
+.hm-stars {
+  color: var(--gold);
+  font-size: 1.15rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 22px;
+}
+
+.hm-quote-big {
+  margin: 0 auto 36px;
+  max-width: 780px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.25rem, 2.3vw, 1.78rem);
+  line-height: 1.5;
+  color: var(--text-dark-bg);
+  font-weight: 500;
+}
+
+.hm-quote-authors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--slate-line);
+}
+
+.hm-author-btn {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.hm-author-btn strong {
+  display: block;
+  color: var(--text-dark-bg);
+  font-size: 0.94rem;
+}
+
+.hm-author-btn span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted-dark-bg);
+  margin-top: 2px;
+}
+
+.hm-author-btn.is-active,
+.hm-author-btn:hover {
+  background: var(--ink);
+  border-color: rgba(224, 169, 59, 0.45);
+}
+
+.hm-author-btn.is-active span {
+  color: var(--champagne);
+}
+
+/* 7. JOURNAL — Clean Magazine List Rows */
+.hm-journal-rows {
+  border-top: 1px solid rgba(20, 26, 43, 0.16);
+}
+
+.hm-journal-row {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 28px;
+  align-items: center;
+  padding: 26px 12px;
+  border-bottom: 1px solid rgba(20, 26, 43, 0.16);
+  transition: background-color 0.22s ease, padding-left 0.22s ease;
+}
+
+.hm-journal-row:hover {
+  background: rgba(255, 255, 255, 0.68);
+  padding-left: 20px;
+}
+
+.hm-journal-thumb {
+  height: 128px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.hm-journal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hm-journal-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8E3F1E;
+  background: rgba(196, 103, 61, 0.14);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.hm-journal-text h3 {
+  font-size: 1.38rem;
+  margin: 0 0 6px;
+}
+
+.hm-journal-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted-light-bg);
+}
+
+.hm-journal-go {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hm-srv-split,
+  .hm-step-split,
+  .hm-tool-band,
+  .hm-pkg-panel {
+    grid-template-columns: 1fr;
+  }
+  .hm-tool-band--reverse .hm-tool-media {
+    order: 0;
+  }
+  .hm-filmstrip {
+    grid-template-columns: 1fr;
+  }
+  .hm-pkg-tabs,
+  .hm-quote-authors {
+    grid-template-columns: 1fr;
+  }
+  .hm-journal-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hm-journal-thumb {
+    height: 190px;
+  }
+}

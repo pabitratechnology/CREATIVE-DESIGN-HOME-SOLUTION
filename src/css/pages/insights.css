@@ -1,0 +1,8 @@
+.insights-grid{margin-top:28px}
+.insights-grid .card h2{margin-top:6px;font-size:1.2rem}
+.insight-image{min-height:130px;margin-bottom:16px}
+
+.pill-dark{color:var(--al);border-color:rgba(224,169,59,.45)}
+.pill-dark.on{color:var(--d1)}
+.modal-project-photo{margin:-30px -30px 20px;height:220px;overflow:hidden;border-bottom:var(--line)}
+.modal-project-photo img{width:100%;height:100%;object-fit:cover;display:block}

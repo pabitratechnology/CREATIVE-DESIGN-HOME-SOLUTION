@@ -1,0 +1,54 @@
+/* ==========================================================================
+   CREATIVE DESIGN & HOME SOLUTION — Master Color System Tokens
+   Midnight Ink + Architectural Slate + Warm Ivory + Champagne Gold
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --ink: #0B1220;
+  --slate: #131D33;
+  --slate-line: #26324D;
+  --ivory: #F6F1E7;
+  --white: #FFFFFF;
+
+  /* Brand Accents */
+  --gold: #E0A93B;
+  --champagne: #F3D58B;
+  --bronze: #8A6420;
+  --terracotta: #C4673D;
+  --sage: #6F9482;
+
+  /* Gold Gradient */
+  --gold-gradient: linear-gradient(135deg, #C98B1E, #F3D58B 50%, #E0A93B);
+
+  /* Accessible Typography Tokens (WCAG AA >= 4.5:1) */
+  --text-dark-bg: #F7F4EC;
+  --muted-dark-bg: #B7BFD1;
+  --text-light-bg: #141A2B;
+  --muted-light-bg: #566079;
+
+  /* Derived Aliases (maps existing component variables onto master tokens) */
+  --d0: var(--ink);
+  --d1: var(--ink);
+  --d2: var(--slate);
+  --d3: var(--slate);
+  --surface-2: #1A2540;
+  --navy: var(--ink);
+  --al: var(--ivory);
+  --gold-lt: var(--champagne);
+  --gold-dk: var(--bronze);
+  --gold-grad: var(--gold-gradient);
+  --text: var(--text-dark-bg);
+  --mut: var(--muted-dark-bg);
+  --glass-bg: rgba(19, 29, 51, 0.72);
+  --glass-border: 1px solid rgba(38, 50, 77, 0.9);
+  --line: 1px solid var(--slate-line);
+  --shadow-lg: 0 24px 60px rgba(11, 18, 32, 0.5);
+  --shadow-light: 0 14px 36px rgba(11, 18, 32, 0.08);
+}
+
+/* Global Visible Gold Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}

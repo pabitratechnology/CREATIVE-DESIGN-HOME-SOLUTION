@@ -1,0 +1,366 @@
+.services-page .service-card{min-height:240px}
+.service-card h2{font-size:1.2rem}
+.calculator-loading{text-align:center;padding:36px 16px;color:#687487}
+.service-page{padding-top:0}
+.service-page .service-hero{min-height:510px}
+.service-page .service-hero-inner{width:min(1160px,100%);padding:34px 20px 58px}
+.service-page .service-breadcrumb{display:flex;align-items:center}
+.service-page .service-breadcrumb a:hover{color:var(--gold)}
+.service-page .service-hero-copy{position:relative;z-index:1;max-width:760px}
+.service-page .service-hero h1{max-width:720px;margin-bottom:20px}
+.service-page .service-hero-copy>p{max-width:650px;font-size:1.04rem;line-height:1.8}
+.service-page .service-mark{position:absolute;right:9%;top:50%;transform:translateY(-42%);font-family:'Playfair Display',serif;color:rgba(224,169,59,.13);font-size:clamp(12rem,26vw,22rem);line-height:1}
+.service-page .service-overview{padding-top:82px}
+.service-page .service-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.service-page .service-columns>div:first-child>p{max-width:650px;line-height:1.85}
+.service-page .service-panel{padding:30px;background:#fff;border:1px solid rgba(224,169,59,.4);border-radius:14px;box-shadow:0 18px 55px rgba(29,31,34,.08)}
+.service-page .service-panel-label{display:block;color:#8A6420;text-transform:uppercase;letter-spacing:.18em;font-size:.69rem;font-weight:700;margin-bottom:14px}
+.service-page .service-panel .chk li{color:#555;padding-top:8px;padding-bottom:8px}
+.service-page .service-link{display:inline-flex;align-items:center;gap:9px;margin-top:18px;color:var(--gold);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+.service-page .service-link span{font-size:1rem;transition:transform .2s}
+.service-page .service-link:hover span{transform:translateX(4px)}
+.service-page .service-deliverables{margin-top:30px}
+.service-page .service-count{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid rgba(224,169,59,.55);border-radius:50%;color:var(--gold);font-size:.72rem;margin-bottom:22px}
+.service-page .service-deliverables .card{min-height:170px}
+.service-page .service-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.service-page .service-step{padding:22px;border-top:2px solid var(--gold);background:#fff;min-height:150px}
+.service-page .service-step>span{font-size:.72rem;letter-spacing:.15em;color:#8A6420;font-weight:700}
+.service-page .service-step p{color:#3f4145;margin:20px 0 0;font-weight:600}
+.service-page .service-faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:start}
+.service-page .service-faq-list details{border-bottom:1px solid rgba(224,169,59,.28);padding:18px 0}
+.service-page .service-faq-list summary{cursor:pointer;list-style:none;padding-right:28px;position:relative;font-family:'Playfair Display',Georgia,serif;font-size:1.08rem}
+.service-page .service-faq-list summary::-webkit-details-marker{display:none}
+.service-page .service-faq-list summary::after{content:"+";position:absolute;right:0;top:0;color:var(--gold);font-family:system-ui,sans-serif;font-size:1.25rem}
+.service-page .service-faq-list details[open] summary::after{content:"−"}
+.service-page .service-faq-list details p{margin:12px 30px 0 0;font-size:.9rem;line-height:1.8}
+.service-page .service-related{margin-top:28px}
+.service-page .service-related .card{transition:transform .2s,border-color .2s}
+.service-page .service-related .card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.service-page .service-related .n{color:#8A6420}
+.service-page .service-related .service-link{color:#8A6420}
+@media(max-width:860px){.service-page .service-columns,.service-page .service-faq{grid-template-columns:1fr;gap:34px}.service-page .service-steps{grid-template-columns:repeat(2,1fr)}.service-page .service-mark{right:-2%;opacity:.6}}
+@media(max-width:640px){.service-page .service-hero{min-height:510px}.service-page .service-hero-inner{padding:24px 20px 45px}.service-page .service-breadcrumb{margin-bottom:42px;font-size:.68rem}.service-page .service-hero-copy>p{font-size:.94rem}.service-page .service-mark{right:-18%;top:38%;font-size:15rem;opacity:.38}.service-page .service-panel{padding:22px}.service-page .service-steps{grid-template-columns:1fr;gap:10px}.service-page .service-step{min-height:unset}.service-page .service-step p{margin-top:12px}.service-page .service-deliverables .card{min-height:unset}}
+
+/* ==========================================================================
+   ADVANCED SERVICES HUB — Quick-Jump Dropdown, Sticky Index, Accordions
+   ========================================================================== */
+
+.srv-jump-bar {
+  background: var(--slate);
+  border-bottom: 1px solid var(--slate-line);
+  padding: 14px 0;
+  position: relative;
+  z-index: 15;
+}
+
+.srv-jump-inner {
+  max-width: 1280px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.srv-jump-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dark-bg);
+  font-size: 0.88rem;
+}
+
+.srv-jump-copy span {
+  color: var(--gold);
+}
+
+.srv-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.srv-jump-links a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-dark-bg);
+}
+
+.srv-jump-links a:hover {
+  color: var(--champagne);
+}
+
+.srv-jump-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.srv-dropdown-select {
+  min-width: 240px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 169, 59, 0.45);
+  background: var(--ink);
+  color: var(--text-dark-bg);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.srv-jump-cta {
+  margin: 0 !important;
+  padding: 10px 18px !important;
+  border-radius: 999px !important;
+  font-size: 0.7rem !important;
+}
+
+/* Sticky Side Index + Expanded Editorial Stack */
+.srv-adv-layout {
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.srv-sticky-index {
+  position: sticky;
+  top: 104px;
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--slate);
+  border: 1px solid var(--slate-line);
+}
+
+.srv-sticky-index h2 {
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+
+.srv-sticky-index > p {
+  font-size: 0.84rem;
+  margin-bottom: 18px;
+}
+
+.srv-index-nav {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.srv-index-link {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 0.8rem;
+  color: var(--muted-dark-bg);
+  transition: all 0.2s ease;
+}
+
+.srv-index-link span {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.srv-index-link:hover,
+.srv-index-link.is-active {
+  background: var(--ink);
+  border-color: rgba(224, 169, 59, 0.42);
+  color: var(--text-dark-bg);
+}
+
+.srv-index-box {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--ink);
+  border: 1px solid var(--slate-line);
+}
+
+.srv-index-box strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.srv-index-box p {
+  font-size: 0.78rem;
+  margin-bottom: 12px;
+}
+
+.srv-index-box .btn {
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+/* Right Stack Blocks */
+.srv-adv-stack {
+  display: grid;
+  gap: 32px;
+}
+
+.srv-adv-block {
+  position: relative;
+  border-radius: 24px;
+  background: var(--slate);
+  border: 1px solid var(--slate-line);
+  overflow: hidden;
+  scroll-margin-top: 104px;
+}
+
+.srv-bg-num {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(243, 213, 139, 0.06);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.srv-adv-media {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+}
+
+.srv-adv-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.srv-adv-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.srv-adv-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.srv-adv-content h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  margin-bottom: 10px;
+}
+
+/* Dropdown Accordions inside each Service Block */
+.srv-accordions {
+  margin: 20px 0 24px;
+  border-top: 1px solid var(--slate-line);
+}
+
+.srv-acc {
+  border-bottom: 1px solid var(--slate-line);
+}
+
+.srv-acc summary {
+  cursor: pointer;
+  padding: 14px 4px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--champagne);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.srv-acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.srv-acc summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+
+.srv-acc[open] summary::after {
+  content: "−";
+}
+
+.srv-acc > ul,
+.srv-acc > ol,
+.srv-acc > div {
+  padding: 0 8px 16px;
+}
+
+.srv-step-ol {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted-dark-bg);
+  font-size: 0.88rem;
+  display: grid;
+  gap: 6px;
+}
+
+.srv-mini-faqs {
+  display: grid;
+  gap: 12px;
+}
+
+.srv-mini-faqs strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text-dark-bg);
+  margin-bottom: 3px;
+}
+
+.srv-mini-faqs p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.srv-adv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.srv-adv-actions .btn {
+  margin: 0;
+  border-radius: 999px;
+}
+
+@media (max-width: 960px) {
+  .srv-adv-layout {
+    grid-template-columns: 1fr;
+  }
+  .srv-sticky-index {
+    position: static;
+  }
+  .srv-dropdown-select {
+    width: 100%;
+    min-width: 0;
+  }
+  .srv-jump-controls {
+    width: 100%;
+  }
+}

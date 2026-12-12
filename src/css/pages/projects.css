@@ -1,0 +1,11 @@
+.projects-page{background:#fff;padding-top:60px}
+.project-cta{padding-top:32px}
+.sample-note{font-size:.8rem}
+
+.project-side-note{margin-top:24px;padding:20px;border:var(--line);border-radius:14px;background:var(--ivory)}
+.project-side-note strong{display:block;color:var(--slate);margin-bottom:6px;font-family:'Playfair Display',serif;font-size:1.15rem}
+.project-side-note p{font-size:.88rem;color:#555}
+.case-study-photo{margin:0;border-radius:16px;overflow:hidden;border:var(--line);box-shadow:var(--shadow-lg)}
+.case-study-photo img{width:100%;height:380px;object-fit:cover;display:block}
+.modal-project-photo{margin:-30px -30px 20px;height:220px;overflow:hidden;border-bottom:var(--line)}
+.modal-project-photo img{width:100%;height:100%;object-fit:cover;display:block}
